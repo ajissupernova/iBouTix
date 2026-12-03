@@ -1,0 +1,5 @@
+transaction_id,event_id,event_name,category,quantity,unit_price,subtotal,status
+IB-1,event-01,Me Calling You 2027,Regular,2,450000,900000,confirmed
+IB-2,event-01,Me Calling You 2027,Regular,1,450000,450000,confirmed
+IB-3,event-02,Ruang Rindu Live,VIP,1,700000,700000,cancelled
+IB-4,event-02,Ruang Rindu Live,VIP,2,700000,1400000,confirmed

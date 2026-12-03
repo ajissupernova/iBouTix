@@ -1,0 +1,32 @@
+[
+  {
+    "id": "section-f89b6e3c-eff5-4e4a-9af8-d12796269eaa",
+    "name": "00s Rock Nation Event",
+    "event_ids": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "section-bfb60b10-335a-4cda-8fc6-c55a694adecf",
+    "name": "Classic Rock Event",
+    "event_ids": [
+      6
+    ]
+  },
+  {
+    "id": "section-21c5514a-6ae2-4381-aa8e-4ab5db36edcc",
+    "name": "Skena-Skenaan yuk!",
+    "event_ids": [
+      4
+    ]
+  },
+  {
+    "id": "section-cce8d113-87d4-4e0d-9cbe-0bb6a77fb221",
+    "name": "Kebutuhan Rohani",
+    "event_ids": [
+      5
+    ]
+  }
+]

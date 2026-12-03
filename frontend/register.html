@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar | iBouTix</title>
+  <link rel="stylesheet" href="/css/app.css?v=20261203-4">
+  <link rel="stylesheet" href="/css/auth.css?v=20261202-1">
+  <link rel="stylesheet" href="/css/redesign.css?v=20261203-4">
+  <script src="/js/auth.js?v=20261202-1" defer></script>
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main">Lewati ke form</a>
+  <main id="main" class="auth-layout">
+    <aside class="auth-visual">
+      <a class="auth-visual-brand" href="/" aria-label="iBouTix, beranda">
+        <img src="/assets/images/iboutixlogo.png" alt="iBouTix" hidden>
+        <span hidden>iBouTix</span>
+      </a>
+    </aside>
+    <section class="auth-content" aria-labelledby="title">
+      <div class="auth-content-inner">
+        <section class="auth-panel">
+          <p class="eyebrow">Buat akun</p>
+          <h1 id="title">Daftar iBouTix</h1>
+          <p class="auth-intro">Simpan pesanan tiket di akunmu.</p>
+          <form id="register-form">
+            <label for="name">Nama lengkap</label>
+            <input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="password">Password</label>
+            <div class="password-field"><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required><button class="show-password" type="button" data-password="password" aria-label="Tampilkan password">Lihat</button></div>
+            <label for="confirm-password">Konfirmasi password</label>
+            <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required>
+            <p id="form-message" class="form-message" role="alert"></p>
+            <button class="primary-button auth-submit" type="submit">Buat akun</button>
+          </form>
+          <p class="auth-switch">Sudah punya akun? <a href="/login.html">Masuk</a></p>
+          <a class="back-link" href="/">Kembali ke event</a>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

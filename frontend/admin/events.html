@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event dan Tiket | iBouTix Admin</title>
+  <link rel="stylesheet" href="/css/app.css?v=20261203-4"><link rel="stylesheet" href="/css/admin.css?v=20261203-2"><link rel="stylesheet" href="/css/redesign.css?v=20261203-4"><script src="/js/admin.js?v=20261203-4" defer></script>
+</head>
+<body class="admin-page" data-page="events">
+  <a class="skip-link" href="#admin-main">Lewati ke konten</a>
+  <aside class="admin-sidebar"><a class="admin-brand" href="/admin/"><img src="/assets/images/iboutixlogo.png" alt="iBouTix" hidden><span hidden>iBouTix</span><small>ADMIN</small></a><nav aria-label="Navigasi admin"><a href="/admin/"><svg class="line-icon admin-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Ringkasan</a><a class="current" aria-current="page" href="/admin/events.html"><svg class="line-icon admin-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z"/><path d="M9 7v10" stroke-dasharray="2 2"/></svg>Event &amp; tiket</a><a href="/admin/transactions.html"><svg class="line-icon admin-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h15l-3-3M20 18H5l3 3M19 6l-3 3M5 18l3-3"/></svg>Transaksi</a><a href="/admin/users.html"><svg class="line-icon admin-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.4-3.2 2.2-5 5.5-5s5.1 1.8 5.5 5M16 5.5a3 3 0 0 1 0 5.8M17 14c2.2.5 3.4 2.1 3.7 5"/></svg>Pengguna</a><a href="/admin/reports.html"><svg class="line-icon admin-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M22 20H2"/></svg>Laporan penjualan</a></nav><a class="back-user" href="/"><svg class="line-icon admin-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-6H9v6H3z"/></svg>Lihat halaman user</a><button class="logout-button" type="button" data-logout><svg class="line-icon admin-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M18 12H8"/></svg>Keluar</button></aside>
+  <main id="admin-main" class="admin-main">
+    <header class="admin-header"><div><p class="eyebrow">Katalog dan persediaan</p><h1>Event & tiket</h1></div><button class="admin-primary" type="button" id="new-event">Tambah event</button></header>
+    <p id="admin-message" class="admin-message" role="status"></p>
+    <section class="admin-section home-sections-manager" aria-labelledby="home-sections-title">
+      <div class="admin-section-head"><div><p class="eyebrow">Tampilan beranda</p><h2 id="home-sections-title">Kelola section</h2></div><button class="quiet-button" type="button" id="add-home-section">Tambah section</button></div>
+      <div id="home-sections-loading" role="status">Memuat section...</div>
+      <div id="home-sections-editor" hidden>
+        <fieldset class="home-section-order"><legend>Urutan di beranda</legend><p>Seret section untuk mengubah urutan, atau gunakan tombol naik dan turun.</p><ol id="home-section-order-list"></ol></fieldset>
+        <div class="home-section-controls">
+          <label>Section<select id="home-section-select"></select></label>
+          <label>Nama section<input id="home-section-name" maxlength="80" required></label>
+          <button class="row-action danger" type="button" id="delete-home-section">Hapus section</button>
+        </div>
+        <fieldset class="home-event-picker"><legend>Pilih event yang tampil</legend><div id="home-event-options"></div></fieldset>
+      </div>
+      <p id="home-sections-empty" hidden>Belum ada section. Tambahkan section untuk menampilkan event di beranda.</p>
+      <button class="admin-primary" type="button" id="save-home-sections">Simpan section</button>
+    </section>
+    <section id="event-editor" class="editor-panel" hidden aria-labelledby="editor-title">
+      <div class="admin-section-head"><h2 id="editor-title">Event baru</h2><button class="quiet-button" type="button" id="cancel-edit">Tutup</button></div>
+      <form id="event-form" class="event-form">
+        <input id="event-id" type="hidden">
+        <label>Nama event<input name="name" required maxlength="120"></label>
+        <label>Artis / penampil<input name="artist" required maxlength="160"></label>
+        <label>Kategori<select name="category"><option>Konser</option><option>Festival</option><option>Pameran</option><option>Pertunjukan</option></select></label>
+        <label>Tanggal<input name="date" type="date" required></label>
+        <label>Waktu<input name="time" required placeholder="19:00 WIB"></label>
+        <label>Venue<input name="venue" required></label>
+        <label>Harga tiket (Rp)<input name="price" type="number" min="0" required></label>
+        <label>Sisa stok<input name="stock" type="number" min="0" required></label>
+         <div class="wide-field description-field">
+           <label for="event-description">Deskripsi</label>
+           <div class="description-toolbar" aria-label="Format deskripsi">
+             <button type="button" data-wrap="**" aria-label="Tebalkan teks">Tebal</button>
+             <button type="button" data-wrap="*" aria-label="Miringkan teks">Miring</button>
+             <button type="button" data-wrap="++" aria-label="Garisbawahi teks">Garis bawah</button>
+           </div>
+           <textarea id="event-description" name="description" rows="7"></textarea>
+           <p class="description-help">Judul: # teks. Penanda format: **tebal**, *miring*, ++garis bawah++.</p>
+         </div>
+          <div class="photo-editors wide-field">
+            <section class="image-editor" data-image-slot="banner">
+              <h3>Banner carousel</h3>
+              <p class="image-guide">Rasio 3,2:1. Rekomendasi 1200 × 375 px. Area sangat lebar, hindari teks penting di tepi.</p>
+              <label for="banner-image">Pilih foto carousel (JPG, PNG, WebP)</label><input id="banner-image" type="file" accept="image/jpeg,image/png,image/webp">
+              <div class="crop-preview banner-preview"><img id="banner-preview" width="1200" height="375" alt="Preview banner carousel" hidden><span id="banner-empty">Preview carousel</span></div>
+              <details class="crop-tools"><summary>Atur crop carousel</summary><label>Zoom<input type="range" min="1" max="2.5" step="0.05" value="1" data-crop="zoom"></label><label>Geser horizontal<input type="range" min="0" max="100" value="50" data-crop="x"></label><label>Geser vertikal<input type="range" min="0" max="100" value="50" data-crop="y"></label></details>
+              <label class="clear-photo"><input id="clear-banner" type="checkbox"> Hapus foto carousel</label><p id="banner-status" class="image-status">Rasio keluaran 3,2:1.</p>
+            </section>
+            <section class="image-editor" data-image-slot="card">
+              <h3>Banner kartu event</h3>
+              <p class="image-guide">Rasio 16:9. Rekomendasi 720 × 405 px.</p>
+              <label for="card-image">Pilih foto kartu (JPG, PNG, WebP)</label><input id="card-image" type="file" accept="image/jpeg,image/png,image/webp">
+              <div class="crop-preview card-preview"><img id="card-preview" width="720" height="405" alt="Preview foto card" hidden><span id="card-empty">Preview card</span></div>
+              <details class="crop-tools"><summary>Atur crop kartu</summary><label>Zoom<input type="range" min="1" max="2.5" step="0.05" value="1" data-crop="zoom"></label><label>Geser horizontal<input type="range" min="0" max="100" value="50" data-crop="x"></label><label>Geser vertikal<input type="range" min="0" max="100" value="50" data-crop="y"></label></details>
+              <label class="clear-photo"><input id="clear-card" type="checkbox"> Hapus foto kartu</label><p id="card-status" class="image-status">Rasio keluaran 16:9.</p>
+            </section>
+            <section class="image-editor" data-image-slot="detail">
+              <h3>Banner halaman detail</h3>
+              <p class="image-guide">Rasio 16:7. Rekomendasi 1200 × 525 px.</p>
+              <label for="detail-image">Pilih foto detail (JPG, PNG, WebP)</label><input id="detail-image" type="file" accept="image/jpeg,image/png,image/webp">
+              <div class="crop-preview detail-preview"><img id="detail-preview" width="1200" height="525" alt="Preview banner halaman detail" hidden><span id="detail-empty">Preview halaman detail</span></div>
+              <details class="crop-tools"><summary>Atur crop detail</summary><label>Zoom<input type="range" min="1" max="2.5" step="0.05" value="1" data-crop="zoom"></label><label>Geser horizontal<input type="range" min="0" max="100" value="50" data-crop="x"></label><label>Geser vertikal<input type="range" min="0" max="100" value="50" data-crop="y"></label></details>
+              <label class="clear-photo"><input id="clear-detail" type="checkbox"> Hapus foto detail</label><p id="detail-status" class="image-status">Rasio keluaran 16:7.</p>
+            </section>
+         </div>
+         <label class="check-field"><input name="featured" type="checkbox" checked> Tampilkan di carousel home</label>
+         <label>Urutan banner<input name="featured_order" type="number" min="1" value="1" required><span>Urutan terkecil tampil pertama.</span></label>
+         <label>Artwork<select name="artwork"><option value="lineup">Lineup</option><option value="warm">Warm</option><option value="festival">Festival</option><option value="night">Night</option><option value="jazz">Jazz</option></select></label>
+        <button class="admin-primary" type="submit">Simpan event</button>
+      </form>
+    </section>
+    <section class="admin-section"><div class="admin-section-head"><div><p class="eyebrow">Daftar katalog</p><h2>Event tersimpan</h2></div><label class="table-search">Cari event<input id="event-search" type="search" placeholder="Nama atau artis"></label></div><div class="table-wrap"><table><thead><tr><th>Event</th><th>Tanggal</th><th>Harga</th><th>Stok (sisa / total)</th><th>Status</th><th>Banner home</th><th>Aksi</th></tr></thead><tbody id="event-rows"><tr><td colspan="7">Memuat event...</td></tr></tbody></table></div></section>
+  </main>
+</body>
+</html>

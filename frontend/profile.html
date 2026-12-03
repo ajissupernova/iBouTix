@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1924">
+  <title>Profil &amp; Akun | iBouTix</title>
+  <link rel="stylesheet" href="/css/app.css?v=20261203-4">
+  <link rel="stylesheet" href="/css/auth.css?v=20261201-2">
+  <link rel="stylesheet" href="/css/redesign.css?v=20261203-4">
+  <script src="/js/profile.js?v=20261202-10" defer></script>
+</head>
+<body class="profile-page">
+  <a class="skip-link" href="#main">Lewati ke konten profil</a>
+  <header class="topbar topbar-bar profile-desktop-bar">
+    <div class="topbar-inner">
+      <a class="wordmark brand-wordmark" href="/" aria-label="iBouTix, beranda"><img src="/assets/images/iboutixlogo.png" alt="iBouTix" hidden><span hidden>iBouTix</span></a>
+      <div class="topbar-right">
+        <nav class="top-nav" aria-label="Navigasi utama">
+          <a href="/#home"><svg class="line-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-6h-5v6h-6z"/></svg>Beranda</a>
+          <a href="/#events"><svg class="line-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM8 3.5v4M16 3.5v4M4 10h16"/></svg>Semua event</a>
+          <a href="/profile.html" aria-current="page"><svg class="line-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.6-3.5 3.5-5.5 7.5-5.5s6.9 2 7.5 5.5"/></svg>Profil</a>
+        </nav>
+        <a class="account-link account-pill" href="/login.html?next=%2Fprofile.html" aria-label="Masuk atau daftar">
+          <svg class="account-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <circle cx="12" cy="9.2" r="3"/>
+            <path d="M6.8 18.2a6.2 6.2 0 0 1 10.4 0" stroke-linecap="round"/>
+          </svg>
+          <span class="account-label">Masuk</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="profile-hero-band" aria-label="Status akun">
+    <div class="profile-hero-inner">
+      <div id="profile-hero-skeleton" class="profile-hero-skeleton skeleton" aria-hidden="true"><i></i><span><i></i><i></i></span></div>
+      <div id="guest-hero" class="guest-actions" hidden>
+        <a class="hero-btn hero-btn-light" href="/login.html?next=%2Fprofile.html">Masuk</a>
+        <a class="hero-btn hero-btn-accent" href="/register.html?next=%2Fprofile.html">Daftar</a>
+      </div>
+      <div id="user-hero" class="user-hero" hidden>
+        <div class="user-identity">
+          <button id="hero-avatar-btn" class="user-avatar-btn" type="button" aria-label="Ubah foto profil">
+            <span id="user-avatar" class="user-avatar" aria-hidden="true">IB</span>
+            <span class="avatar-edit-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8Z"/>
+                <circle cx="12" cy="14" r="3.2"/>
+              </svg>
+            </span>
+          </button>
+          <div class="user-copy">
+            <p id="user-role-tag" class="user-role-tag" hidden>Admin</p>
+            <h1 id="user-display-name">Memuat akunÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦</h1>
+            <p id="user-display-email"></p>
+          </div>
+        </div>
+        <div class="user-hero-actions">
+          <button id="logout" class="hero-btn hero-btn-light" type="button">Keluar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="profile-hub-shell">
+    <div id="profile-loading-skeleton" class="profile-loading-skeleton" aria-hidden="true">
+      <div class="profile-loading-column">
+        <section class="profile-loading-card skeleton"><i></i><i></i><i></i><i></i></section>
+        <section class="profile-loading-card skeleton"><i></i><i></i><i></i><i></i><i></i></section>
+      </div>
+      <section class="profile-loading-card profile-loading-workspace skeleton"><i></i><i></i><i></i><i></i><i></i><i></i></section>
+    </div>
+    <a id="profile-cta-banner" class="profile-banner" href="/#events">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+        <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z"/>
+        <path d="M9 6v12" stroke-dasharray="2.5 2.5"/>
+      </svg>
+      <span id="profile-banner-text">Jelajahi Event Pilihan Sekarang</span>
+      <svg class="line-icon banner-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+    </a>
+    <p id="hub-error" class="state-message error" role="alert" hidden></p>
+
+    <div id="profile-layout" class="profile-layout" hidden>
+      <div class="profile-hub-column">
+        <section id="account-menu-group" class="hub-card account-nav-card" aria-label="Navigasi akun" hidden>
+          <div class="hub-group">
+            <button class="hub-row" type="button" data-panel-target="overview-panel" aria-expanded="true">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+              </span>
+              <span class="hub-row-label">Profil Saya</span>
+            </button>
+            <button class="hub-row" type="button" data-panel-target="orders-panel" aria-expanded="false">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 0 0 3V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a1.5 1.5 0 0 0 0-3V9Z"/><path d="M9 7v10" stroke-dasharray="2 2"/></svg>
+              </span>
+              <span class="hub-row-label">Tiket &amp; Pesanan Saya</span>
+              <span id="orders-count-pill" class="hub-row-meta"></span>
+            </button>
+            <button class="hub-row" type="button" data-panel-target="profile-panel" aria-expanded="false">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="3"/><path d="M7.2 18.2a5.8 5.8 0 0 1 9.6 0" stroke-linecap="round"/></svg>
+              </span>
+              <span class="hub-row-label">Ubah Profil</span>
+            </button>
+            <button class="hub-row" type="button" data-panel-target="password-panel" aria-expanded="false">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z"/><path d="M9.5 12l1.8 1.8 3.4-3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="hub-row-label">Keamanan Akun</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="hub-card" aria-label="Preferensi dan informasi">
+          <div class="hub-group">
+            <h2 class="hub-group-title hub-group-title-strong">Bahasa Situs</h2>
+            <div class="hub-row">
+              <span class="hub-row-icon hub-flag" aria-hidden="true">
+                <svg viewBox="0 0 24 18" width="24" height="18"><rect width="24" height="9" fill="#c9362b"/><rect y="9" width="24" height="9" fill="#ffffff"/><rect x="0.5" y="0.5" width="23" height="17" rx="2" fill="none" stroke="#c3cdd1"/></svg>
+              </span>
+              <span class="hub-row-label">Indonesia</span>
+            </div>
+          </div>
+
+          <div class="hub-group">
+            <h2 class="hub-group-title">Dukungan</h2>
+            <button class="hub-row" type="button" data-info="support">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19v1a2 2 0 0 1-2 2h-4" stroke-linecap="round"/></svg>
+              </span>
+              <span class="hub-row-label">Pusat Bantuan</span>
+              <svg class="line-icon hub-row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+            </button>
+            <button class="hub-row" type="button" data-info="partner">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 11l3-3a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 0 2.8 0L19 7l2 4-5 5a3 3 0 0 1-4.2 0L7 11Z" stroke-linejoin="round"/><path d="M3 10l4 1-2 4-2-5Z" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="hub-row-label">Info Penyelenggara</span>
+              <svg class="line-icon hub-row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="hub-group">
+            <h2 class="hub-group-title">Tentang Kami</h2>
+            <button class="hub-row" type="button" data-info="about">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2M17 13h1M17 17h1" stroke-linecap="round"/></svg>
+              </span>
+              <span class="hub-row-label">Tentang iBouTix</span>
+              <svg class="line-icon hub-row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+            </button>
+            <button class="hub-row" type="button" data-info="terms">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3" stroke-linecap="round"/></svg>
+              </span>
+              <span class="hub-row-label">Ketentuan pemesanan</span>
+              <svg class="line-icon hub-row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+            </button>
+            <button class="hub-row" type="button" data-info="privacy">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z"/><path d="M9.5 12l1.8 1.8 3.4-3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="hub-row-label">Penyimpanan data akun</span>
+              <svg class="line-icon hub-row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="hub-group">
+            <h2 class="hub-group-title">Lainnya</h2>
+            <button class="hub-row" type="button" data-info="guide">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              </span>
+              <span class="hub-row-label">Cara Membeli Tiket</span>
+              <svg class="line-icon hub-row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+            </button>
+            <a class="hub-row" href="/#events">
+              <span class="hub-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+              </span>
+              <span class="hub-row-label">Lihat Semua Event</span>
+              <svg class="line-icon hub-row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <div id="account-workspace" class="profile-workspace" hidden>
+        <section id="overview-panel" class="workspace-panel is-active" aria-label="Ringkasan profil">
+          <article class="hub-card summary-card" aria-labelledby="summary-title">
+            <div class="card-head">
+              <h2 id="summary-title">Ringkasan Akun</h2>
+            </div>
+            <div class="summary-grid">
+              <div class="summary-cell">
+                <span class="summary-label">Event Mendatang</span>
+                <strong id="stat-upcoming" class="summary-value">0</strong>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">Tiket Aktif</span>
+                <strong id="stat-tickets" class="summary-value">0</strong>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">Total Pesanan</span>
+                <strong id="stat-orders" class="summary-value">0</strong>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">Dibatalkan</span>
+                <strong id="stat-cancelled" class="summary-value">0</strong>
+              </div>
+            </div>
+          </article>
+
+          <article id="event-status-card" class="hub-card status-card" aria-label="Status event kamu">
+            <p id="event-status-error" class="state-message error" role="alert" hidden>Pesanan gagal dimuat. Coba muat ulang halaman.</p>
+            <div id="event-empty-state" class="event-empty-state">
+              <div class="ticket-illustration" aria-hidden="true">
+                <svg viewBox="0 0 64 42" width="64" height="42" fill="none">
+                  <g transform="rotate(-7 32 21)">
+                    <path d="M6 10a4 4 0 0 1 4-4h44a4 4 0 0 1 4 4v6a5 5 0 0 0 0 10v6a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4v-6a5 5 0 0 0 0-10v-6Z" fill="#0b1924"/>
+                    <rect x="20" y="13" width="24" height="16" rx="2.5" fill="#b7352c"/>
+                    <path d="M15 8v26" stroke="#c8d3d9" stroke-width="2" stroke-dasharray="3 3"/>
+                  </g>
+                </svg>
+              </div>
+              <h3>Belum ada event</h3>
+              <p>Tiket yang kamu pesan bakal muncul di sini.</p>
+              <a class="soft-action-btn" href="/#events">Cari Event</a>
+            </div>
+            <div id="event-active-state" class="event-active-state" hidden>
+              <p class="eyebrow">Tiket terbaru kamu</p>
+              <h3 id="latest-event-name"></h3>
+              <p id="latest-event-meta" class="latest-event-meta"></p>
+              <div class="latest-event-actions">
+                <a id="latest-event-link" class="soft-action-btn" href="/#events">Detail Event</a>
+                <button id="see-all-orders-btn" class="small-button" type="button">Lihat Semua Pesanan</button>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <section id="profile-panel" class="auth-panel profile-panel workspace-panel" aria-labelledby="title">
+          <p class="eyebrow">Pengaturan akun</p>
+          <h2 id="title">Ubah profil</h2>
+          <p id="profile-message" class="form-message" role="status">Memuat akunÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦</p>
+          <form id="profile-form">
+            <div class="avatar-editor">
+              <div id="profile-avatar-preview" class="avatar-preview" aria-hidden="true">IB</div>
+              <div class="avatar-editor-actions">
+                <p class="avatar-editor-title">Foto profil</p>
+                <div class="avatar-buttons">
+                  <button id="choose-avatar" class="small-button" type="button">Pilih foto</button>
+                  <button id="remove-avatar" class="small-button" type="button" disabled>Hapus foto</button>
+                </div>
+                <input id="avatar-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                <p class="avatar-hint">PNG, JPG, atau WebP. Otomatis disesuaikan ke persegi.</p>
+              </div>
+            </div>
+            <label for="name">Nama lengkap</label>
+            <input id="name" name="name" required minlength="2" maxlength="80">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+            <button class="primary-button auth-submit" type="submit">Simpan profil</button>
+          </form>
+        </section>
+
+        <section id="password-panel" class="auth-panel profile-panel workspace-panel" aria-labelledby="password-title">
+          <p class="eyebrow">Keamanan akun</p>
+          <h2 id="password-title">Ubah password</h2>
+          <form id="password-form">
+            <label for="current-password">Password saat ini</label>
+            <input id="current-password" name="current_password" type="password" autocomplete="current-password" required>
+            <label for="new-password">Password baru</label>
+            <input id="new-password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+            <label for="confirm-password">Konfirmasi password baru</label>
+            <input id="confirm-password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" required>
+            <p id="password-message" class="form-message" role="alert"></p>
+            <button class="primary-button auth-submit" type="submit">Perbarui password</button>
+          </form>
+        </section>
+
+        <section id="orders-panel" class="auth-panel profile-panel workspace-panel" aria-labelledby="orders-title">
+          <p class="eyebrow">Riwayat pemesanan</p>
+          <h2 id="orders-title">Tiket &amp; pesanan saya</h2>
+          <p class="disclaimer">Pembayaran tiket belum tersedia.</p>
+          <p id="orders-message" class="state-message" role="status">Memuat pesananÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦</p>
+          <ul id="profile-orders" class="order-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi halaman">
+    <a href="/#home" aria-label="Beranda"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-6h-5v6h-6z"/></svg><span>Beranda</span></a>
+    <a href="/#events" aria-label="Event"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM8 3.5v4M16 3.5v4M4 10h16M8 14h3M14 14h2M8 17h3"/></svg><span>Event</span></a>
+    <a href="/profile.html" aria-current="page" aria-label="Profil"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.6-3.5 3.5-5.5 7.5-5.5s6.9 2 7.5 5.5"/></svg><span>Profil</span></a>
+  </nav>
+
+  <dialog id="info-dialog" aria-labelledby="info-dialog-title">
+    <div class="info-dialog-body">
+      <button class="dialog-close" type="button" aria-label="Tutup informasi"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <p id="info-dialog-eyebrow" class="eyebrow"></p>
+      <h2 id="info-dialog-title"></h2>
+      <div id="info-dialog-content" class="info-dialog-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8d3d9">
+  <title>Detail Event | iBouTix</title>
+  <link rel="stylesheet" href="/css/app.css?v=20261203-4">
+  <link rel="stylesheet" href="/css/event.css?v=20261202-10">
+  <link rel="stylesheet" href="/css/redesign.css?v=20261203-4">
+  <script src="/js/description.js?v=20261201-1" defer></script>
+  <script src="/js/event.js?v=20261202-2" defer></script>
+</head>
+<body class="event-page">
+  <a class="skip-link" href="#main">Lewati ke detail event</a>
+  <header class="topbar">
+    <a class="event-back" href="/#events"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Kembali ke event</a>
+    <a class="wordmark brand-wordmark" href="/" aria-label="iBouTix, beranda"><img src="/assets/images/iboutixlogo.png" alt="iBouTix" hidden><span hidden>iBouTix</span></a>
+    <a class="icon-button account-link" href="/login.html"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.6-3.5 3.5-5.5 7.5-5.5s6.9 2 7.5 5.5"/></svg><span>Masuk</span></a>
+  </header>
+  <main id="main" class="event-detail">
+    <p id="event-loading" class="sr-only" role="status">Memuat detail eventÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦</p>
+    <div id="event-skeleton" class="detail-skeleton skeleton" aria-hidden="true"><div></div><section><i></i><i></i><i></i><i></i><i></i></section></div>
+    <section id="event-error" class="state-message error" role="alert" hidden>
+      <h1>Detail event tidak tersedia</h1>
+      <p id="error-copy">Event tidak ditemukan atau gagal dimuat.</p>
+      <a class="small-button" href="/#events">Kembali ke daftar event</a>
+    </section>
+    <article id="event-content" hidden>
+      <div class="detail-layout">
+        <div class="detail-main">
+          <div id="event-artwork" class="detail-artwork"></div>
+          <section class="description-section" aria-labelledby="description-title">
+            <h2 id="description-title">Tentang acara</h2>
+            <p id="event-description"></p>
+          </section>
+        </div>
+        <div class="detail-sidebar">
+          <section class="detail-copy" aria-labelledby="event-name">
+            <a class="back-link-inline" href="/events.html"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Semua event</a>
+            <p id="event-category" class="eyebrow"></p>
+            <h1 id="event-name"></h1>
+            <p id="event-artist" class="detail-artist"></p>
+            <dl class="detail-facts">
+              <div><dt><svg class="line-icon fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM8 3.5v4M16 3.5v4M4 10h16"/></svg>Tanggal dan waktu</dt><dd id="event-date"></dd></div>
+              <div><dt><svg class="line-icon fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>Venue</dt><dd id="event-venue"></dd></div>
+            </dl>
+            <section class="ticket-panel" aria-labelledby="ticket-title">
+              <h2 id="ticket-title" class="ticket-heading"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h16v4a2 2 0 0 0 0 4v4H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-3V8Z"/><path d="M8 7v10" stroke-dasharray="2 2"/></svg>Tiket masuk</h2>
+              <p class="ticket-price" id="ticket-price"></p>
+              <p class="ticket-stock" id="ticket-stock"></p>
+              <label for="ticket-quantity">Jumlah tiket</label>
+              <div class="detail-quantity">
+                <button id="quantity-minus" type="button" aria-label="Kurangi jumlah tiket"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <input id="ticket-quantity" type="number" min="1" value="1" inputmode="numeric">
+                <button id="quantity-plus" type="button" aria-label="Tambah jumlah tiket"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+              <p class="ticket-total" id="ticket-total"></p>
+              <button id="checkout-open" class="primary-button" type="button">Lanjut ke konfirmasi</button>
+              <p class="ticket-note">Pesanan akan tercatat setelah dikonfirmasi. Pembayaran belum tersedia.</p>
+            </section>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <dialog id="checkout-dialog" aria-labelledby="checkout-title">
+    <form id="checkout-form">
+      <button class="dialog-close" type="button" aria-label="Tutup konfirmasi"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <p class="eyebrow">Periksa pesanan</p>
+      <h2 id="checkout-title">Konfirmasi tiket</h2>
+      <div id="checkout-summary"></div>
+      <p class="disclaimer">Pesanan akan tercatat setelah dikonfirmasi. Pembayaran belum tersedia.</p>
+      <p id="checkout-error" class="form-error" role="alert"></p>
+      <button class="primary-button" type="submit">Konfirmasi pesanan</button>
+    </form>
+  </dialog>
+  <div id="event-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

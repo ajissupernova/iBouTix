@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk | iBouTix</title>
+  <link rel="stylesheet" href="/css/app.css?v=20261203-4">
+  <link rel="stylesheet" href="/css/auth.css?v=20261202-1">
+  <link rel="stylesheet" href="/css/redesign.css?v=20261203-4">
+  <script src="/js/auth.js?v=20261202-1" defer></script>
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main">Lewati ke form</a>
+  <main id="main" class="auth-layout">
+    <aside class="auth-visual">
+      <a class="auth-visual-brand" href="/" aria-label="iBouTix, beranda">
+        <img src="/assets/images/iboutixlogo.png" alt="iBouTix" hidden>
+        <span hidden>iBouTix</span>
+      </a>
+    </aside>
+    <section class="auth-content" aria-labelledby="title">
+      <div class="auth-content-inner">
+        <section class="auth-panel">
+          <p class="eyebrow">Akun iBouTix</p>
+          <h1 id="title">Masuk ke akun</h1>
+          <p class="auth-intro">Lanjutkan ke pesanan tiket dan halaman akunmu.</p>
+          <form id="login-form">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="password">Password</label>
+            <div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" required><button class="show-password" type="button" data-password="password" aria-label="Tampilkan password">Lihat</button></div>
+            <p id="form-message" class="form-message" role="alert"></p>
+            <button class="primary-button auth-submit" type="submit">Masuk</button>
+          </form>
+          <p class="auth-switch">Belum punya akun? <a href="/register.html">Daftar sekarang</a></p>
+          <a class="back-link" href="/">Kembali ke event</a>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

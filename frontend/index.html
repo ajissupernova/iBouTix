@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8d3d9">
+  <title>iBouTix | Tiket untuk malam yang kamu tunggu</title>
+  <link rel="stylesheet" href="/css/app.css?v=20261203-4">
+  <link rel="stylesheet" href="/css/redesign.css?v=20261203-4">
+  <script src="/js/app.js?v=20261203-3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header class="topbar topbar-bar">
+    <div class="topbar-inner home-topbar-inner">
+      <a class="wordmark brand-wordmark" href="/" aria-label="iBouTix, beranda"><img src="/assets/images/iboutixlogo.png" alt="iBouTix" hidden><span hidden>iBouTix</span></a>
+      <section class="search-wrap header-search" role="search" aria-label="Cari event">
+        <label class="sr-only" for="search">Cari event atau artis</label>
+        <input id="search" type="search" placeholder="Cari konser, festival, artis..." autocomplete="off">
+        <button id="search-button" type="button" aria-label="Cari">
+          <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        </button>
+      </section>
+      <div class="topbar-right">
+        <nav class="top-nav" aria-label="Navigasi utama">
+          <a href="#home"><svg class="line-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-6h-5v6h-6z"/></svg>Beranda</a>
+          <a href="/events.html"><svg class="line-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM8 3.5v4M16 3.5v4M4 10h16"/></svg>Semua event</a>
+        </nav>
+        <a class="account-link account-pill" href="/login.html" aria-label="Masuk atau daftar">
+          <svg class="account-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <circle cx="12" cy="9.2" r="3"/>
+            <path d="M6.8 18.2a6.2 6.2 0 0 1 10.4 0" stroke-linecap="round"/>
+          </svg>
+          <span class="account-label">Masuk</span>
+        </a>
+        <button class="icon-button menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">
+          <svg class="line-icon menu-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="menu-word">Menu</span>
+        </button>
+      </div>
+      <nav class="menu-panel" aria-label="Navigasi seluler" hidden>
+        <a href="#home"><svg class="line-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-6h-5v6h-6z"/></svg>Beranda</a>
+        <a href="/events.html"><svg class="line-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM8 3.5v4M16 3.5v4M4 10h16"/></svg>Semua event</a>
+        <a href="/profile.html"><svg class="line-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.6-3.5 3.5-5.5 7.5-5.5s6.9 2 7.5 5.5"/></svg>Profil</a>
+        <a href="/login.html"><svg class="line-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M10 8l4 4-4 4M14 12H3"/></svg>Masuk / Daftar</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section id="home" class="featured-section" aria-labelledby="home-title">
+      <h1 id="home-title" class="sr-only">Tiket event pilihan di iBouTix</h1>
+      <p id="loading" class="sr-only" role="status">Memuat eventÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦</p>
+      <p id="error" class="state-message error" role="alert" hidden>Event gagal dimuat. Periksa server, lalu <button id="retry" class="text-button" type="button">coba lagi</button>.</p>
+      <p id="featured-empty" class="state-message" hidden>Belum ada event yang dipilih sebagai banner.</p>
+      <div class="featured-stage">
+        <div id="featured-skeleton" class="featured-skeleton skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="featured-track">
+          <div id="feature-far-prev" class="feature-peek feature-peek-far-prev" aria-hidden="true" hidden></div>
+          <div id="feature-prev" class="feature-peek feature-peek-prev" aria-hidden="true" hidden></div>
+          <article id="featured" class="feature-card" hidden></article>
+          <div id="feature-next" class="feature-peek feature-peek-next" aria-hidden="true" hidden></div>
+          <div id="feature-far-next" class="feature-peek feature-peek-far-next" aria-hidden="true" hidden></div>
+        </div>
+        <button class="slide-arrow slide-prev" type="button" id="slide-prev" aria-label="Event unggulan sebelumnya" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+        <button class="slide-arrow slide-next" type="button" id="slide-next" aria-label="Event unggulan berikutnya" hidden><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="feature-controls" id="feature-controls" hidden aria-label="Pilih event unggulan"></div>
+    </section>
+    <section id="events" class="events-section" aria-labelledby="events-title">
+      <div class="section-heading">
+        <h2 id="events-title" class="sr-only">Event di beranda</h2>
+        <label class="filter-label" for="category">Kategori
+          <select id="category"><option value="">Semua event</option><option>Konser</option><option>Festival</option><option>Pameran</option><option>Pertunjukan</option></select>
+        </label>
+      </div>
+      <div id="event-state" class="state-message" role="status" hidden></div>
+      <div id="event-section-list" aria-busy="true"><div id="home-event-skeleton" class="event-grid skeleton-grid" aria-hidden="true"></div></div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Navigasi halaman">
+    <a href="#home" aria-label="Beranda"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-6h-5v6h-6z"/></svg><span>Beranda</span></a>
+    <a href="/events.html" aria-label="Event"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v15H4zM8 3.5v4M16 3.5v4M4 10h16M8 14h3M14 14h2M8 17h3"/></svg><span>Event</span></a>
+    <a href="/profile.html" aria-label="Profil"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.6-3.5 3.5-5.5 7.5-5.5s6.9 2 7.5 5.5"/></svg><span>Profil</span></a>
+  </nav>
+  <dialog id="booking-dialog" aria-labelledby="dialog-title">
+    <form id="booking-form" method="dialog">
+      <button class="dialog-close" type="button" aria-label="Tutup"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <p class="eyebrow">Konfirmasi pesanan</p><h2 id="dialog-title">Pesan tiket</h2>
+      <div id="booking-info"></div>
+      <label for="quantity">Jumlah tiket</label>
+      <div class="quantity-control"><button type="button" id="minus" aria-label="Kurangi jumlah"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="quantity" type="number" min="1" value="1" inputmode="numeric"><button type="button" id="plus" aria-label="Tambah jumlah"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+      <p id="booking-total" class="booking-total"></p>
+      <p class="disclaimer">Pesanan akan tercatat setelah dikonfirmasi. Pembayaran belum tersedia.</p>
+      <p id="booking-error" class="form-error" role="alert"></p>
+      <button class="primary-button confirm-button" type="submit">Konfirmasi pesanan</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

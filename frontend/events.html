@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8d3d9">
+  <title>Semua Event Aktif | iBouTix</title>
+  <link rel="stylesheet" href="/css/app.css?v=20261203-4">
+  <link rel="stylesheet" href="/css/redesign.css?v=20261203-4">
+  <script src="/js/events-react.js?v=20261202-4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header class="topbar topbar-bar">
+    <div class="topbar-inner home-topbar-inner">
+      <a class="wordmark brand-wordmark" href="/" aria-label="iBouTix, beranda"><img src="/assets/images/iboutixlogo.png" alt="iBouTix" hidden><span hidden>iBouTix</span></a>
+      <section class="search-wrap header-search" role="search" aria-label="Cari event">
+        <label class="sr-only" for="search">Cari event atau lokasi</label>
+        <input id="search" type="search" placeholder="Cari event atau lokasi..." autocomplete="off">
+        <button id="search-button" type="button" aria-label="Cari"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </section>
+      <div class="topbar-right">
+        <nav class="top-nav" aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/events.html" aria-current="page">Semua event</a></nav>
+        <a class="account-link account-pill" href="/login.html">Masuk</a>
+        <button class="icon-button menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false"><span class="menu-word">Menu</span></button>
+      </div>
+      <nav class="menu-panel" aria-label="Navigasi seluler" hidden><a href="/">Beranda</a><a href="/events.html" aria-current="page">Semua event</a><a href="/profile.html">Profil</a><a href="/login.html">Masuk / Daftar</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="events-section all-events-section" aria-labelledby="events-title">
+      <div class="section-heading"><div><p class="eyebrow">Jelajahi acara</p><h1 id="events-title">Semua event aktif</h1></div>
+        <label class="filter-label" for="category">Kategori
+          <select id="category"><option value="">Semua kategori</option><option>Konser</option><option>Festival</option><option>Pameran</option><option>Pertunjukan</option></select>
+        </label>
+      </div>
+      <div id="event-list-root" aria-busy="true"></div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Navigasi halaman">
+    <a href="/" aria-label="Beranda"><span>Beranda</span></a>
+    <a href="/events.html" aria-label="Event"><span>Event</span></a>
+    <a href="/profile.html" aria-label="Profil"><span>Profil</span></a>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "iboutix-frontend",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/events.jsx --bundle --minify --outfile=js/events-react.js --loader:.jsx=jsx"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

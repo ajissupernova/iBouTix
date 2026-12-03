@@ -1,0 +1,3 @@
+transaction_id,event_id,event_name,category,quantity,unit_price,subtotal,status
+BAD-1,event-01,Me Calling You 2027,Regular,2,450000,1,confirmed
+BAD-2,event-01,Me Calling You 2027,Regular,1,-4,-4,confirmed
